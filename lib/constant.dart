@@ -13,8 +13,8 @@ abstract class SharedPreferencesKeys {
 }
 
 abstract class SupportedLanguage {
-  static const String ARABIC = 'ar';
   static const String ENGLISH = 'en';
+  static const String FRENCH = 'fr';
 }
 
 abstract class DefaultValues {

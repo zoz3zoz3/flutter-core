@@ -11,8 +11,8 @@ extension BuildContextExt on BuildContext {
 
   AppLocalizations? get locale => AppLocalizations.of(this);
 
-  bool get isArabicLanguage =>
-      locale?.locale.languageCode == SupportedLanguage.ARABIC;
+  bool get isFrenchLanguage =>
+      locale?.locale.languageCode == SupportedLanguage.FRENCH;
 
   bool get isEnglishLanguage =>
       locale?.locale.languageCode == SupportedLanguage.ENGLISH;

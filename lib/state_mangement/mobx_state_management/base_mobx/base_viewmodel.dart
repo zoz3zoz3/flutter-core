@@ -61,6 +61,8 @@ abstract class _BaseViewmodelBase with Store {
     void Function(BaseFailure)? onFailure,
     void Function(dynamic)? unknownError,
     bool useLoader = false,
+    bool showDefaultError = true,
+    bool showSuccessMessage = false,
   }) {
     if (useLoader) {
       startLoading();
@@ -69,9 +71,13 @@ abstract class _BaseViewmodelBase with Store {
       block(),
       onFailure: onFailure,
       unknownError: unknownError,
+      showDefaultError: showDefaultError,
     ).whenComplete(() {
       if (useLoader) {
         stopLoading();
+      }
+      if (showSuccessMessage) {
+        showSuccess('Done Successfully.');
       }
     }));
   }
@@ -80,6 +86,7 @@ abstract class _BaseViewmodelBase with Store {
     Future<DataModelWrapper<T>> future, {
     void Function(BaseFailure)? onFailure,
     void Function(dynamic)? unknownError,
+    bool showDefaultError = true,
   }) {
     return future.then((value) {
       if (value.isFailure) {
@@ -90,10 +97,14 @@ abstract class _BaseViewmodelBase with Store {
     }).catchError((error) {
       if (error is BaseFailure) {
         onFailure?.call(error);
-        errorHandler(error);
+        if (showDefaultError) {
+          errorHandler(error);
+        }
       } else {
         unknownError?.call(error);
-        unknownErrorHandler(error);
+        if (showDefaultError) {
+          unknownErrorHandler(error);
+        }
       }
       logger.e(ErrorLogType.baseViewModelError, error: error);
       throw error;
@@ -106,6 +117,7 @@ abstract class _BaseViewmodelBase with Store {
     void Function(dynamic)? unknownError,
     bool useLoader = false,
     bool showDefaultError = true,
+    bool showSuccessMessage = false,
   }) {
     if (useLoader) {
       startLoading();
@@ -118,6 +130,9 @@ abstract class _BaseViewmodelBase with Store {
     ).whenComplete(() {
       if (useLoader) {
         stopLoading();
+      }
+      if (showSuccessMessage) {
+        showSuccess('Done Successfully.');
       }
     }));
   }
@@ -149,6 +164,16 @@ abstract class _BaseViewmodelBase with Store {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(failure.failureMessage),
+        ),
+      );
+    });
+  }
+
+  void showSuccess(String? message) {
+    getContext((context) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message ?? 'Done SuccessFully.'),
         ),
       );
     });

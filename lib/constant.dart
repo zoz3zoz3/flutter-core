@@ -15,6 +15,9 @@ abstract class SharedPreferencesKeys {
 abstract class SupportedLanguage {
   static const String ENGLISH = 'en';
   static const String FRENCH = 'fr';
+  static const String ARABIC = 'ar';
+
+  static const List<String> values = [ENGLISH, FRENCH, ARABIC];
 }
 
 abstract class DefaultValues {

@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_core/constant.dart';
 
 class AppLocalizations {
   final Locale locale;
@@ -17,6 +18,8 @@ class AppLocalizations {
 
   static const LocalizationsDelegate<AppLocalizations> delegate =
       _AppLocalizationsDelegate();
+
+  bool get isRtl => locale.languageCode == SupportedLanguage.ARABIC;
 
   late Map<String, String> _localizedStrings;
 
@@ -47,8 +50,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) {
-    // Include all of your supported language codes here
-    return ['en', 'fr'].contains(locale.languageCode);
+    return SupportedLanguage.values.contains(locale.languageCode);
   }
 
   @override

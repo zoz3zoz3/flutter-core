@@ -17,6 +17,14 @@ extension BuildContextExt on BuildContext {
   bool get isEnglishLanguage =>
       locale?.locale.languageCode == SupportedLanguage.ENGLISH;
 
+  bool get isArabicLanguage =>
+      locale?.locale.languageCode == SupportedLanguage.ARABIC;
+
+  bool get isRtl => locale?.isRtl ?? false;
+
+  TextDirection get textDirection =>
+      isRtl ? TextDirection.rtl : TextDirection.ltr;
+
   String translate(String key) => locale?.translate(key) ?? key;
 
   MediaQueryData get mediaQuery => MediaQuery.of(this);

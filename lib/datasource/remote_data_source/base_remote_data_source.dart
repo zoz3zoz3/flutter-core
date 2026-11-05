@@ -269,6 +269,8 @@ class BaseRemoteDataSource implements IBaseRemoteDataSource {
         return const NetworkFailure.noInternetFailure('Bad Certificate');
       case DioExceptionType.badResponse:
         return mapStatusCodeToFailure(error.response);
+      case DioExceptionType.transformTimeout:
+        return const NetworkFailure.noInternetFailure('Transform timeout');
     }
   }
 
